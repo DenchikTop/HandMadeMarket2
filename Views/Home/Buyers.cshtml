@@ -1,0 +1,134 @@
+﻿@{
+    ViewData["Title"] = "Покупателям";
+}
+
+<div class="container">
+    <div class="page-header">
+        <h1>👥 Для покупателей</h1>
+        <p class="page-subtitle">Всё, что нужно знать о покупках на HandMadeMarket</p>
+    </div>
+
+    <div class="content-grid">
+        <div class="content-card">
+            <div class="card-icon">🚚</div>
+            <h3>Доставка и оплата</h3>
+            <div class="card-content">
+                <h4>📦 Варианты доставки</h4>
+                <p><strong>Курьерская доставка</strong> - 1-3 дня в крупных городах</p>
+                <p><strong>Почта России</strong> - 3-7 дней по всей стране</p>
+                <p><strong>Самовывоз</strong> - из пунктов выдачи в вашем городе</p>
+
+                <h4>💳 Способы оплаты</h4>
+                <p><strong>Онлайн-оплата</strong> - банковской картой через защищенный шлюз</p>
+                <p><strong>При получении</strong> - наличными или картой курьеру</p>
+                <p><strong>Электронные кошельки</strong> - ЮMoney, Qiwi и другие</p>
+
+                <h4>⏰ Сроки изготовления</h4>
+                <p>Учитывайте, что handmade-товары создаются индивидуально. Сроки указаны в описании каждого товара.</p>
+            </div>
+        </div>
+
+        <div class="content-card">
+            <div class="card-icon">↩️</div>
+            <h3>Возврат товаров</h3>
+            <div class="card-content">
+                <h4>📄 Условия возврата</h4>
+                <p>Возврат возможен в течение 14 дней с момента получения заказа</p>
+                <p>Товар должен сохранить первоначальный вид и упаковку</p>
+                <p>Для товаров под заказ возврат обсуждается индивидуально</p>
+
+                <h4>🔧 Бракованные товары</h4>
+                <p>При обнаружении брака свяжитесь с нами в течение 7 дней</p>
+                <p>Мы организуем возврат и полный возврат средств</p>
+                <p>Фото бракованного товара обязательно для подтверждения</p>
+
+                <h4>📞 Процесс возврата</h4>
+                <p>1. Напишите в поддержку с номером заказа</p>
+                <p>2. Подтвердите причину возврата</p>
+                <p>3. Отправьте товар обратно</p>
+                <p>4. Получите возврат средств в течение 3-5 дней</p>
+            </div>
+        </div>
+
+        <div class="content-card">
+            <div class="card-icon">🔒</div>
+            <h3>Безопасность покупок</h3>
+            <div class="card-content">
+                <h4>🛡️ Защита данных</h4>
+                <p>Все платежи защищены SSL-шифрованием</p>
+                <p>Мы не храним данные вашей банковской карты</p>
+                <p>Конфиденциальность гарантирована</p>
+
+                <h4>✅ Проверенные мастера</h4>
+                <p>Все мастеры проходят верификацию</p>
+                <p>Отзывы и рейтинги от реальных покупателей</p>
+                <p>Гарантия качества handmade-изделий</p>
+
+                <h4>📞 Поддержка 24/7</h4>
+                <p>Круглосуточная поддержка по любым вопросам</p>
+                <p>Быстрое решение спорных ситуаций</p>
+                <p>Помощь в общении с мастерами</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .page-header {
+        text-align: center;
+        margin-bottom: 3rem;
+        color: white;
+    }
+
+    .page-subtitle {
+        font-size: 1.2rem;
+        opacity: 0.9;
+        margin-top: 0.5rem;
+    }
+
+    .content-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        gap: 2rem;
+    }
+
+    .content-card {
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 20px;
+        padding: 2rem;
+        box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .card-icon {
+        font-size: 3rem;
+        text-align: center;
+        margin-bottom: 1rem;
+    }
+
+    .content-card h3 {
+        text-align: center;
+        color: #2d3748;
+        margin-bottom: 1.5rem;
+        font-size: 1.5rem;
+    }
+
+    .card-content h4 {
+        color: #667eea;
+        margin: 1.5rem 0 0.5rem 0;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .card-content p {
+        color: #718096;
+        line-height: 1.6;
+        margin-bottom: 0.5rem;
+    }
+
+    .card-content strong {
+        color: #2d3748;
+    }
+</style>

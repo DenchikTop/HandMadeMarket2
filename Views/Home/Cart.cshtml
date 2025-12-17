@@ -1,0 +1,77 @@
+﻿@model HandMadeMarket.Models.Cart
+
+@{
+    ViewData["Title"] = "Корзина";
+}
+
+<div class="container">
+    <h1>🛒 Корзина</h1>
+
+    @if (TempData["Message"] != null)
+    {
+        <div class="alert alert-success">@TempData["Message"]</div>
+    }
+
+    @if (Model.Items.Any())
+    {
+        <div class="cart-items">
+            @foreach (var item in Model.Items)
+            {
+                <div class="cart-item">
+                    <div class="item-info">
+                        <h4>@item.Product?.Title</h4>
+                        <p>@item.Product?.Price ₽ × @item.Quantity</p>
+                        <p>Итого: @((item.Product?.Price * item.Quantity)?.ToString("N0")) ₽</p>
+                    </div>
+                    <div class="item-actions">
+                        <form method="post" action="@Url.Action("RemoveFromCart")">
+                            <input type="hidden" name="productId" value="@item.ProductId" />
+                            <button type="submit" class="btn btn-danger">Удалить</button>
+                        </form>
+                    </div>
+                </div>
+            }
+
+            <div class="cart-total">
+                <h3>Общая сумма: @Model.TotalPrice.ToString("N0") ₽</h3>
+
+                @if (Context.Session.GetString("UserId") != null)
+                {
+                    <form method="post" action="@Url.Action("CreateOrderFromCart", "Account")">
+                        <button type="submit" class="btn btn-primary">✅ Оформить заказ</button>
+                    </form>
+                }
+                else
+                {
+                    <div class="auth-required">
+                        <p>Для оформления заказа необходимо <a href="@Url.Action("Login", "Account")">войти</a> в аккаунт</p>
+                        <a href="@Url.Action("Login", "Account")" class="btn btn-primary">🔑 Войти</a>
+                        <a href="@Url.Action("Register", "Account")" class="btn btn-secondary">📝 Регистрация</a>
+                    </div>
+                }
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="empty-cart">
+            <p>Ваша корзина пуста</p>
+            <a href="@Url.Action("Index")" class="btn btn-primary">Вернуться к покупкам</a>
+        </div>
+    }
+</div>
+
+<style>
+    .auth-required {
+        text-align: center;
+        padding: 1rem;
+        background: rgba(255, 243, 205, 0.3);
+        border-radius: 10px;
+        margin-top: 1rem;
+    }
+
+        .auth-required p {
+            margin-bottom: 1rem;
+            color: #856404;
+        }
+</style>

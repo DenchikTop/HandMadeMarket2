@@ -1,0 +1,135 @@
+﻿@{
+    ViewData["Title"] = "Мастерам";
+}
+
+<div class="container">
+    <div class="page-header">
+        <h1>👨‍🎨 Для мастеров</h1>
+        <p class="page-subtitle">Начните продавать свои уникальные изделия на нашей платформе</p>
+    </div>
+
+    <div class="content-grid">
+        <div class="content-card">
+            <div class="card-icon">🚀</div>
+            <h3>Как начать продавать</h3>
+            <div class="card-content">
+                <h4>📝 Простая регистрация</h4>
+                <p>Создайте аккаунт мастера за 5 минут. Подтвердите email и начните добавлять товары.</p>
+
+                <h4>🖼️ Добавление товаров</h4>
+                <p>Загружайте фотографии, описывайте свои изделия, устанавливайте цены и сроки изготовления.</p>
+
+                <h4>✅ Проверка модерации</h4>
+                <p>Наша команда проверит ваши товары в течение 24 часов и активирует их для продаж.</p>
+
+                <h4>🎯 Начало продаж</h4>
+                <p>После активации ваши товары появятся в каталоге и будут доступны покупателям.</p>
+            </div>
+        </div>
+
+        <div class="content-card">
+            <div class="card-icon">🛠️</div>
+            <h3>Поддержка мастеров</h3>
+            <div class="card-content">
+                <h4>📞 Персональный менеджер</h4>
+                <p>Каждый мастер получает персонального менеджера для консультаций и помощи.</p>
+
+                <h4>📚 Образовательные материалы</h4>
+                <p>Доступ к видеоурокам, статьям и гайдам по продвижению handmade-товаров.</p>
+
+                <h4>👥 Сообщество мастеров</h4>
+                <p>Присоединяйтесь к нашему закрытому сообществу для обмена опытом и советами.</p>
+
+                <h4>🔧 Техническая поддержка</h4>
+                <p>Помощь в настройке магазина, решении технических вопросов и оптимизации продаж.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="cta-section">
+        <h2>Готовы начать?</h2>
+        <p>Присоединяйтесь к сообществу талантливых мастеров уже сегодня!</p>
+        <button class="btn btn-primary btn-large">🎨 Стать мастером</button>
+    </div>
+</div>
+
+<style>
+    .page-header {
+        text-align: center;
+        margin-bottom: 3rem;
+        color: white;
+    }
+
+    .page-subtitle {
+        font-size: 1.2rem;
+        opacity: 0.9;
+        margin-top: 0.5rem;
+    }
+
+    .content-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+        gap: 2rem;
+        margin-bottom: 3rem;
+    }
+
+    .content-card {
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 20px;
+        padding: 2rem;
+        box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .card-icon {
+        font-size: 3rem;
+        text-align: center;
+        margin-bottom: 1rem;
+    }
+
+    .content-card h3 {
+        text-align: center;
+        color: #2d3748;
+        margin-bottom: 1.5rem;
+        font-size: 1.5rem;
+    }
+
+    .card-content h4 {
+        color: #667eea;
+        margin: 1.5rem 0 0.5rem 0;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .card-content p {
+        color: #718096;
+        line-height: 1.6;
+        margin-bottom: 1rem;
+    }
+
+    .cta-section {
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 20px;
+        padding: 3rem;
+        text-align: center;
+        backdrop-filter: blur(10px);
+    }
+
+        .cta-section h2 {
+            color: #2d3748;
+            margin-bottom: 1rem;
+        }
+
+        .cta-section p {
+            color: #718096;
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+
+    .btn-large {
+        padding: 1rem 2rem;
+        font-size: 1.1rem;
+    }
+</style>

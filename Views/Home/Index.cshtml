@@ -1,0 +1,80 @@
+﻿@model List<HandMadeMarket.Models.Product>
+
+@{
+    ViewData["Title"] = "HandMadeMarket - Уникальные handmade товары";
+}
+
+<div class="container">
+    @if (TempData["Message"] != null)
+    {
+        <div class="alert alert-success">@TempData["Message"]</div>
+    }
+
+    <div class="filters">
+        <form method="get" class="filter-group">
+            <select name="category" onchange="this.form.submit()">
+                <option value="all" selected="@(ViewBag.CurrentCategory == "all")">Все категории</option>
+                <option value="ceramics" selected="@(ViewBag.CurrentCategory == "ceramics")">🎨 Керамика</option>
+                <option value="clothing" selected="@(ViewBag.CurrentCategory == "clothing")">👕 Одежда</option>
+                <option value="wood" selected="@(ViewBag.CurrentCategory == "wood")">🌳 Дерево</option>
+                <option value="candles" selected="@(ViewBag.CurrentCategory == "candles")">🕯️ Свечи</option>
+                <option value="jewelry" selected="@(ViewBag.CurrentCategory == "jewelry")">💎 Бижутерия</option>
+                <option value="toys" selected="@(ViewBag.CurrentCategory == "toys")">🧸 Игрушки</option>
+            </select>
+
+            <select name="sortBy" onchange="this.form.submit()">
+                <option value="default" selected="@(ViewBag.CurrentSort == "default")">🔀 По умолчанию</option>
+                <option value="price-asc" selected="@(ViewBag.CurrentSort == "price-asc")">💰 Цена по возрастанию</option>
+                <option value="price-desc" selected="@(ViewBag.CurrentSort == "price-desc")">💎 Цена по убыванию</option>
+                <option value="rating" selected="@(ViewBag.CurrentSort == "rating")">⭐ По рейтингу</option>
+                <option value="newest" selected="@(ViewBag.CurrentSort == "newest")">🆕 Сначала новые</option>
+            </select>
+
+            <a href="@Url.Action("Index")" class="btn btn-secondary">🔄 Сбросить фильтры</a>
+        </form>
+    </div>
+
+    <h1 style="text-align: center; color: white; margin-bottom: 2rem; font-size: 2.5rem; text-shadow: 0 2px 10px rgba(0,0,0,0.3);">
+        🎨 Популярные товары
+    </h1>
+
+    <div class="products-grid">
+        @foreach (var product in Model)
+        {
+            <div class="product-card">
+                <div class="product-category">@GetCategoryName(product.Category)</div>
+                <h3 class="product-title">@product.Title</h3>
+                <p class="product-description">@product.Description</p>
+                <div class="product-price">@product.Price.ToString("N0") ₽</div>
+                <div class="product-artist">@product.Artist</div>
+                <div class="product-delivery">@product.DeliveryTime</div>
+                <div class="product-rating">
+                    <span class="rating-stars">★★★★★</span>
+                    <span>@product.Rating</span>
+                    <span class="reviews">(@product.ReviewsCount отзывов)</span>
+                </div>
+                <div class="product-location">@product.Location</div>
+                <form method="post" action="@Url.Action("AddToCart")">
+                    <input type="hidden" name="productId" value="@product.Id" />
+                    <button type="submit" class="add-to-cart">🛒 В корзину</button>
+                </form>
+            </div>
+        }
+    </div>
+</div>
+
+@functions {
+    public string GetCategoryName(string category)
+    {
+        var categories = new Dictionary<string, string>
+        {
+            ["ceramics"] = "🎨 Керамика",
+            ["clothing"] = "👕 Одежда",
+            ["wood"] = "🌳 Дерево",
+            ["candles"] = "🕯️ Свечи",
+            ["jewelry"] = "💎 Бижутерия",
+            ["toys"] = "🧸 Игрушки"
+        };
+        return categories.ContainsKey(category) ? categories[category] : category;
+    }
+}

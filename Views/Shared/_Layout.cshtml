@@ -1,0 +1,109 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - HandMadeMarket</title>
+    <link rel="stylesheet" href="~/css/site.css" />
+</head>
+<body>
+    <header>
+        <nav class="navbar container">
+            <a class="navbar-brand" href="@Url.Action("Index", "Home")">
+                🎨 HandMadeMarket
+            </a>
+            <ul class="navbar-nav">
+                <li><a href="@Url.Action("Index", "Home")">🏠 Главная</a></li>
+                <li><a href="@Url.Action("Masters", "Home")">👨‍🎨 Мастерам</a></li>
+                <li><a href="@Url.Action("Buyers", "Home")">👥 Покупателям</a></li>
+                <li><a href="@Url.Action("Contacts", "Home")">📞 Контакты</a></li>
+                <li><a href="@Url.Action("Cart", "Home")">🛒 Корзина</a></li>
+
+                @{
+                    var username = Context.Session.GetString("Username");
+                }
+
+                @if (!string.IsNullOrEmpty(username))
+                {
+                    <li><a href="@Url.Action("Profile", "Home")">👤 @username</a></li>
+                    <li>
+                        <form method="post" action="@Url.Action("Logout", "Account")" class="logout-form">
+                            <button type="submit" class="btn-logout">🚪 Выйти</button>
+                        </form>
+                    </li>
+                }
+                else
+                {
+                    <li><a href="@Url.Action("Login", "Account")">🔑 Войти</a></li>
+                    <li><a href="@Url.Action("Register", "Account")">📝 Регистрация</a></li>
+                }
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        @RenderBody()
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>👨‍🎨 Для мастеров</h3>
+                    <ul>
+                        <li><a href="@Url.Action("Masters", "Home")">🚀 Как начать продавать</a></li>
+                        <li><a href="@Url.Action("Masters", "Home")">🛠️ Поддержка мастеров</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>👥 Для покупателей</h3>
+                    <ul>
+                        <li><a href="@Url.Action("Buyers", "Home")">🚚 Доставка и оплата</a></li>
+                        <li><a href="@Url.Action("Buyers", "Home")">↩️ Возврат товаров</a></li>
+                        <li><a href="@Url.Action("Buyers", "Home")">🔒 Безопасность покупок</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>📞 Контакты</h3>
+                    <ul>
+                        <li><a href="@Url.Action("Contacts", "Home")">💬 Служба поддержки</a></li>
+                        <li><a href="@Url.Action("Contacts", "Home")">🤝 Партнерство</a></li>
+                        <li><a href="@Url.Action("Contacts", "Home")">🏢 О компании</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 HandMadeMarket. 🎨 Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
+
+<style>
+    .logout-form {
+        display: inline;
+    }
+
+    .btn-logout {
+        background: none;
+        border: none;
+        color: #333;
+        text-decoration: none;
+        font-weight: 500;
+        padding: 0.5rem 1rem;
+        border-radius: 25px;
+        transition: all 0.3s ease;
+        cursor: pointer;
+        font-size: 1rem;
+        font-family: inherit;
+    }
+
+    .btn-logout:hover {
+        background: #dc3545;
+        color: white;
+    }
+</style>

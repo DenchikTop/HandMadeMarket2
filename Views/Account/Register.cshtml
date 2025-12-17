@@ -1,0 +1,157 @@
+﻿@model HandMadeMarket.Models.RegisterModel
+
+@{
+    ViewData["Title"] = "Регистрация";
+}
+
+<div class="container">
+    <div class="auth-container">
+        <div class="auth-card">
+            <div class="auth-header">
+                <h1>📝 Регистрация</h1>
+                <p>Создайте новый аккаунт</p>
+            </div>
+
+            @if (TempData["Error"] != null)
+            {
+                <div class="alert alert-danger">@TempData["Error"]</div>
+            }
+
+            <form method="post" class="auth-form">
+                <div class="form-group">
+                    <label asp-for="Username">Имя пользователя</label>
+                    <input asp-for="Username" class="form-control" placeholder="Придумайте логин" required />
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Email">Email</label>
+                    <input asp-for="Email" type="email" class="form-control" placeholder="example@mail.ru" required />
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="FullName">ФИО</label>
+                    <input asp-for="FullName" class="form-control" placeholder="Иванов Иван Иванович" required />
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Phone">Телефон</label>
+                    <input asp-for="Phone" class="form-control" placeholder="+7 (999) 123-45-67" required />
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Address">Адрес</label>
+                    <textarea asp-for="Address" class="form-control" rows="2" placeholder="г. Москва, ул. Примерная, д. 123"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Password">Пароль</label>
+                    <input asp-for="Password" type="password" class="form-control" placeholder="Придумайте пароль" required />
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="ConfirmPassword">Подтвердите пароль</label>
+                    <input asp-for="ConfirmPassword" type="password" class="form-control" placeholder="Повторите пароль" required />
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block">Зарегистрироваться</button>
+            </form>
+
+            <div class="auth-footer">
+                <p>Уже есть аккаунт? <a href="@Url.Action("Login", "Account")">Войти</a></p>
+                <p><a href="@Url.Action("Index", "Home")">← Вернуться на главную</a></p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Стили такие же как в Login.cshtml */
+    .auth-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 70vh;
+        padding: 2rem 0;
+    }
+
+    .auth-card {
+        background: rgba(255, 255, 255, 0.95);
+        padding: 3rem;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        backdrop-filter: blur(10px);
+        width: 100%;
+        max-width: 400px;
+    }
+
+    .auth-header {
+        text-align: center;
+        margin-bottom: 2rem;
+    }
+
+        .auth-header h1 {
+            color: #2d3748;
+            margin-bottom: 0.5rem;
+        }
+
+        .auth-header p {
+            color: #718096;
+        }
+
+    .auth-form {
+        margin-bottom: 2rem;
+    }
+
+    .form-group {
+        margin-bottom: 1rem;
+    }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #2d3748;
+            font-weight: 500;
+        }
+
+    .form-control {
+        width: 100%;
+        padding: 0.75rem;
+        border: 2px solid #e1e5e9;
+        border-radius: 10px;
+        font-size: 1rem;
+        transition: border-color 0.3s ease;
+    }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+    .btn-block {
+        width: 100%;
+        padding: 1rem;
+        font-size: 1.1rem;
+        margin-top: 1rem;
+    }
+
+    .auth-footer {
+        text-align: center;
+        color: #718096;
+        border-top: 1px solid #e2e8f0;
+        padding-top: 1.5rem;
+    }
+
+        .auth-footer a {
+            color: #667eea;
+            text-decoration: none;
+        }
+
+            .auth-footer a:hover {
+                text-decoration: underline;
+            }
+
+        .auth-footer p {
+            margin-bottom: 0.5rem;
+        }
+</style>

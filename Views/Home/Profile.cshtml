@@ -1,0 +1,276 @@
+﻿@model HandMadeMarket.Models.User
+
+@{
+    ViewData["Title"] = "Личный кабинет";
+}
+
+<div class="container">
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">@TempData["Success"]</div>
+    }
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">@TempData["Error"]</div>
+    }
+
+    <h1>👤 Личный кабинет</h1>
+
+    <div class="profile-container">
+        <div class="profile-sidebar">
+            <div class="user-info">
+                <div class="user-avatar">👤</div>
+                <h3>@(Model?.Username ?? "Не указано")</h3>
+                <p>📧 @(Model?.Email ?? "Не указан")</p>
+                <p>📅 Зарегистрирован: @(Model?.RegistrationDate.ToString("dd.MM.yyyy") ?? "Не указана")</p>
+            </div>
+
+            <div class="profile-stats">
+                <div class="stat">
+                    <span class="stat-number">@(Model?.Orders?.Count ?? 0)</span>
+                    <span class="stat-label">Заказов</span>
+                </div>
+                <div class="stat">
+                    @{
+                        var totalSpent = Model?.Orders?.Sum(o => o.TotalAmount) ?? 0;
+                    }
+                    <span class="stat-number">@totalSpent.ToString("N0")</span>
+                    <span class="stat-label">₽ потрачено</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="profile-content">
+            <div class="profile-section">
+                <h2>📋 Личная информация</h2>
+                <form method="post" action="@Url.Action("UpdateProfile", "Account")">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>ФИО:</label>
+                            <input type="text" name="FullName" value="@(Model?.FullName)" class="form-control" />
+                        </div>
+                        <div class="form-group">
+                            <label>Телефон:</label>
+                            <input type="tel" name="Phone" value="@(Model?.Phone)" class="form-control" />
+                        </div>
+                        <div class="form-group">
+                            <label>Адрес:</label>
+                            <textarea name="Address" class="form-control" rows="3">@(Model?.Address)</textarea>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary">💾 Сохранить изменения</button>
+                </form>
+            </div>
+
+            <div class="profile-section">
+                <h2>📦 История заказов</h2>
+
+                @if (Model?.Orders?.Any() == true)
+                {
+                    @foreach (var order in Model.Orders.OrderByDescending(o => o.OrderDate))
+                    {
+                        <div class="order-card">
+                            <div class="order-header">
+                                <div class="order-info">
+                                    <h3>Заказ #@order.OrderNumber</h3>
+                                    <p>📅 @order.OrderDate.ToString("dd.MM.yyyy HH:mm")</p>
+                                </div>
+                                <div class="order-status">
+                                    <span class="status-badge">@order.Status</span>
+                                    <p class="order-total">@order.TotalAmount.ToString("N0") ₽</p>
+                                </div>
+                            </div>
+
+                            @if (order.Items?.Any() == true)
+                            {
+                                <div class="order-items">
+                                    @foreach (var item in order.Items)
+                                    {
+                                        <div class="order-item">
+                                            <span class="item-name">@item.ProductName</span>
+                                            <span class="item-quantity">@item.Quantity шт.</span>
+                                            <span class="item-price">@item.Price.ToString("N0") ₽</span>
+                                            <span class="item-total">@item.Total.ToString("N0") ₽</span>
+                                        </div>
+                                    }
+                                </div>
+                            }
+                        </div>
+                    }
+                }
+                else
+                {
+                    <div class="empty-orders">
+                        <p>У вас еще нет заказов</p>
+                        <a href="@Url.Action("Index", "Home")" class="btn btn-primary">🎨 Начать покупки</a>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .profile-container {
+        display: grid;
+        grid-template-columns: 300px 1fr;
+        gap: 2rem;
+        margin-top: 2rem;
+    }
+
+    .profile-sidebar {
+        background: rgba(255, 255, 255, 0.95);
+        padding: 2rem;
+        border-radius: 15px;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        backdrop-filter: blur(10px);
+        height: fit-content;
+    }
+
+    .user-avatar {
+        font-size: 4rem;
+        text-align: center;
+        margin-bottom: 1rem;
+    }
+
+    .user-info h3 {
+        text-align: center;
+        color: #2d3748;
+        margin-bottom: 0.5rem;
+    }
+
+    .user-info p {
+        color: #718096;
+        margin-bottom: 0.5rem;
+        text-align: center;
+    }
+
+    .profile-stats {
+        display: flex;
+        justify-content: space-around;
+        margin-top: 2rem;
+        text-align: center;
+    }
+
+    .stat {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .stat-number {
+        font-size: 1.5rem;
+        font-weight: bold;
+        color: #667eea;
+    }
+
+    .stat-label {
+        font-size: 0.9rem;
+        color: #718096;
+        margin-top: 0.25rem;
+    }
+
+    .profile-content {
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+    }
+
+    .profile-section {
+        background: rgba(255, 255, 255, 0.95);
+        padding: 2rem;
+        border-radius: 15px;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        backdrop-filter: blur(10px);
+    }
+
+        .profile-section h2 {
+            color: #2d3748;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+    .form-grid {
+        display: grid;
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+        display: block;
+        margin-bottom: 0.5rem;
+        color: #2d3748;
+        font-weight: 500;
+    }
+
+    .form-control {
+        width: 100%;
+        padding: 0.75rem;
+        border: 2px solid #e1e5e9;
+        border-radius: 10px;
+        font-size: 1rem;
+        transition: border-color 0.3s ease;
+    }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+    .order-card {
+        border: 1px solid #e2e8f0;
+        border-radius: 10px;
+        padding: 1.5rem;
+        margin-bottom: 1rem;
+        background: white;
+    }
+
+    .order-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 1rem;
+    }
+
+    .status-badge {
+        padding: 0.25rem 0.75rem;
+        background: #fff3cd;
+        color: #856404;
+        border-radius: 15px;
+        font-size: 0.875rem;
+        font-weight: bold;
+    }
+
+    .order-total {
+        font-weight: bold;
+        font-size: 1.1rem;
+        margin: 0.5rem 0 0 0;
+        text-align: right;
+    }
+
+    .order-items {
+        border-top: 1px solid #e2e8f0;
+        padding-top: 1rem;
+    }
+
+    .order-item {
+        display: flex;
+        justify-content: space-between;
+        padding: 0.5rem 0;
+        border-bottom: 1px solid #f7fafc;
+    }
+
+    .empty-orders {
+        text-align: center;
+        padding: 2rem;
+        color: #718096;
+    }
+
+    @@media (max-width: 768px) {
+        .profile-container {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
